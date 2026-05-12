@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h3 class="mb-4 fw-semibold">Dashboard Overview</h3>
+
+<!-- Summary Cards -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4">
+            <p class="text-muted mb-1">Total Income</p>
+            <h2 class="text-success fw-bold">₹{{ total_income }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4">
+            <p class="text-muted mb-1">Total Expenses</p>
+            <h2 class="text-danger fw-bold">₹{{ total_expense }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4">
+            <p class="text-muted mb-1">Balance</p>
+            <h2 class="fw-bold {% if balance >= 0 %}text-success{% else %}text-danger{% endif %}">
+                ₹{{ balance }}
+            </h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Charts Section -->
+<div class="row g-4">
+
+    <!-- Bar Chart -->
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h6 class="fw-semibold mb-3">Income vs Expenses</h6>
+            <canvas id="financeChart"
+                    data-income="{{ total_income }}"
+                    data-expense="{{ total_expense }}">
+            </canvas>
+        </div>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h6 class="fw-semibold mb-3">Expenses by Category</h6>
+            <canvas id="categoryPieChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- Safe JSON Data -->
+{{ categories|json_script:"category-labels" }}
+{{ category_totals|json_script:"category-values" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+
+{% endblock %}

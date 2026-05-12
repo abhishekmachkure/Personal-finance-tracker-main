@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Income</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="source" class="form-select">
+            <option value="">All Sources</option>
+            <option>Salary</option>
+            <option>Business</option>
+            <option>Freelance</option>
+            <option>Investment</option>
+            <option>Other</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary">Filter</button>
+    </div>
+</form>
+
+<a href="{% url 'add_income' %}" class="btn btn-success mb-3">
+    + Add Income
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Source</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for income in incomes %}
+        <tr>
+            <td>{{ income.source }}</td>
+            <td>₹{{ income.amount }}</td>
+            <td>{{ income.date }}</td>
+            <td>
+                <a href="{% url 'delete_income' income.id %}"
+                   class="btn btn-sm btn-danger">
+                   Delete
+                </a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No income records</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
